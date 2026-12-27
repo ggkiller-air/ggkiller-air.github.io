@@ -123,9 +123,6 @@
           {% endif %}
         {%- endif -%}
       {% endfor %}
-      {% if entry.author contains '*' %}
-        <span class="equal-contribution">(* Equal contribution)</span>
-      {% endif %}
       {% if entry.annotation %}
         <i
           class="fa-solid fa-circle-info ml-1"
