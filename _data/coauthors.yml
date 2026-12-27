@@ -1,3 +1,37 @@
+"cao":
+  - firstname: ["Liu"]
+    url: https://xiaohu-art.github.io/
+
+"chen":
+  - firstname: ["Ruoqu"]
+    url: https://ruoqu.cc/
+  - firstname: ["Yifan"]
+    url: https://cyf-24.github.io/
+
+"liu":
+  - firstname: ["Jiajun"]
+    url: https://jedward225.github.io/
+  - firstname: ["Shutong"]
+    url: https://shutongliu-dev.github.io/
+
+"pei":
+  - firstname: ["Mingzhi"]
+    url: https://pmz-enterprise.github.io/
+
+"ruan":
+  - firstname: ["Feixiang"]
+    url: https://vme0522.github.io/
+
+"xu":
+  - firstname: ["Botian"]
+    url: https://btx0424.github.io/
+  - firstname: ["Mengdi"]
+    url: https://www.mengdixu.me/
+
+"yang":
+  - firstname: ["Yanchao"]
+    url: https://yanchaoyang.github.io/
+
 "adams":
   - firstname: ["Edwin", "E.", "E. P.", "Edwin Plimpton"]
     url: https://en.wikipedia.org/wiki/Edwin_Plimpton_Adams

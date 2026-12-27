@@ -24,7 +24,7 @@
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -37,16 +37,25 @@
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 2rem;
 
       .preview {
-        display: inline-block;
+        display: block;
         width: 100%;
         height: auto;
       }
 
       .abbr {
         margin-bottom: 0.5rem;
+
+        figure {
+          margin: 0;
+        }
+
+        @media (max-width: 575.98px) {
+          max-width: 15rem;
+          margin: 0 auto 1rem;
+        }
 
         abbr {
           display: inline-block;
@@ -73,9 +82,27 @@
         font-weight: bolder;
         font-size: 1.2rem;
         line-height: 1.35;
+        margin-bottom: 0.3rem;
+
+        a {
+          color: inherit;
+          font-weight: 600;
+
+          &:hover,
+          &:focus {
+            color: var(--global-theme-color);
+          }
+        }
       }
 
       .author {
+        margin-bottom: 0.3rem;
+
+        .equal-contribution {
+          display: inline-block;
+          font-size: 0.875rem;
+        }
+
         a {
           border-bottom: 1px dashed var(--global-theme-color);
 
@@ -86,6 +113,7 @@
         }
 
         > strong.self-author {
+          white-space: nowrap;
           font-style: normal;
           font-weight: 700;
         }
@@ -103,6 +131,12 @@
       }
 
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin-top: 0.4rem;
+        font-weight: 500;
+
         a.btn {
           color: var(--global-text-color);
           border: 1px solid var(--global-text-color);

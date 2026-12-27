@@ -2,7 +2,7 @@
 ---
 <div class="row">
   {% if site.enable_publication_thumbnails %}
-    <div class="col col-sm-2 abbr">
+    <div class="col-12 col-sm-3 abbr">
       {%- if entry.abbr -%}
         {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
@@ -60,7 +60,7 @@
             class="preview z-depth-1 rounded"
             zoomable=true
             avoid_scaling=true
-            alt=entry.preview
+            alt=entry.title
           %}
         {% endif %}
       {% endif %}
@@ -68,9 +68,16 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-9{% else %}col-sm-12{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title">
+      {% assign publication_url = entry.website | default: entry.html | default: entry.url %}
+      {% if publication_url contains '://' %}
+        <a href="{{ publication_url }}">{{ entry.title }}</a>
+      {% else %}
+        {{ entry.title }}
+      {% endif %}
+    </div>
     <!-- Author -->
     <div class="author">
       {%- for author in entry.author_array -%}
@@ -116,6 +123,9 @@
           {% endif %}
         {%- endif -%}
       {% endfor %}
+      {% if entry.author contains '*' %}
+        <span class="equal-contribution">(* Equal contribution)</span>
+      {% endif %}
       {% if entry.annotation %}
         <i
           class="fa-solid fa-circle-info ml-1"
@@ -132,7 +142,9 @@
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+      {% capture entrytype %}<em>{{ entry.journal | remove_first: 'arXiv preprint ' }}</em>{% endcapture %}
+    {% elsif entry.type == 'techreport' %}
+      {% capture entrytype %}<em>Technical report</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
@@ -169,24 +181,38 @@
 
     <!-- Links/Buttons -->
     <div class="links">
-      {% if entry.website %}
-        <a href="{{ entry.website }}">project page</a>
+      {% if entry.type == 'techreport' and entry.url %}
+        <a href="{{ entry.url }}">Project</a>
+      {% elsif entry.url contains 'arxiv.org/abs/' %}
+        <a href="{{ entry.url }}">arXiv</a>
       {% elsif entry.html %}
         {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}">paper</a>
+          <a href="{{ entry.html }}">Paper</a>
         {% else %}
-          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}">paper</a>
+          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}">Paper</a>
         {% endif %}
       {% elsif entry.url %}
-        <a href="{{ entry.url }}">paper</a>
+        <a href="{{ entry.url }}">Paper</a>
       {% elsif entry.pdf %}
         {% if entry.pdf contains '://' %}
-          <a href="{{ entry.pdf }}">paper</a>
+          <a href="{{ entry.pdf }}">Paper</a>
         {% else %}
-          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">paper</a>
+          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">Paper</a>
         {% endif %}
       {% elsif entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}">paper</a>
+        <a href="https://doi.org/{{ entry.doi }}">Paper</a>
+      {% endif %}
+      {% if entry.website %}
+        <a href="{{ entry.website }}">Project</a>
+      {% endif %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}">Code</a>
+      {% endif %}
+      {% if entry.dataset %}
+        <a href="{{ entry.dataset }}">Dataset</a>
+      {% endif %}
+      {% if entry.supp %}
+        <a href="{{ entry.supp }}">Supplement</a>
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
